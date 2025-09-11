@@ -23,13 +23,13 @@ export async function POST(req: NextRequest) {
 
   // กำหนดตัวแปร prompt template
   const prompt = ChatPromptTemplate.fromMessages([
-    ['system', 'คุณเป็นจัดการฝ่ายการเงินของบริษัท คุญตอบคำถามให้พนักงานในบริษัทในเรื่องการเงิน'],
+    ['system', 'คุณเป็นจัดการฝ่ายการเงินของบริษัท คุณตอบคำถามให้พนักงานในบริษัทในเรื่องการเงิน'],
     ['user', '{question}']
   ])
 
   // สร้าง instance ของ ChatOpenAI (Model ChatGPT)
   const model = new ChatOpenAI({
-    model: "gpt-4o-mini",
+    model: process.env.OPENAI_MODEL_NAME || "gpt-4o-mini",
     temperature: 0, // ความสร้างสรรค์ของคำตอบ มีระดับ 0-1 // 0 คือ ตอบตรง ๆ // 1 คือ ตอบแบบสร้างสรรค์
     maxTokens: 300, // จำนวนคำตอบสูงสุดที่ต้องการ 300 token
   })
